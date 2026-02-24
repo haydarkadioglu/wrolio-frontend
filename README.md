@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wrolio Frontend
+
+> Next.js 16 frontend for [Wrolio](https://github.com/your-org/wrolio) — the AI-powered job application assistant.
+
+## Stack
+
+- **Next.js 16** · TypeScript · App Router
+- **Vanilla CSS** — Custom dark theme with glassmorphism
+- **Axios** — Backend API client
+- **Lucide React** — Icons
+- **i18n** — Built-in TR 🇹🇷 / EN 🇬🇧 toggle (localStorage)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Runs on **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend connects to the backend API. Set the API base URL:
 
-## Learn More
+```bash
+# .env.local
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
 
-To learn more about Next.js, take a look at the following resources:
+Default is `http://localhost:8000` — change this for staging/production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route | Description |
+|---|---|
+| `/` | Dashboard — stats, top matched jobs, active CV |
+| `/jobs` | Search & apply — multi-source search, AI scores, cover letters |
+| `/applications` | Track all applications with status updates |
+| `/cv` | Upload CV (PDF/DOCX/TXT), view Gemini analysis |
+| `/settings` | Configure Gemini API key, model, job preferences |
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── layout.tsx           # Root layout + LangProvider
+│   ├── page.tsx             # Dashboard
+│   ├── globals.css          # Design system (dark theme, tokens)
+│   ├── jobs/page.tsx
+│   ├── applications/page.tsx
+│   ├── cv/page.tsx
+│   └── settings/page.tsx
+├── components/
+│   └── Sidebar.tsx          # Navigation + TR/EN language toggle
+└── lib/
+    ├── api.ts               # Axios API client
+    ├── LangContext.tsx      # i18n React context
+    └── translations.ts      # TR/EN string dictionaries
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Language Support
+
+Click the **🇹🇷 TR / 🇬🇧 EN** toggle in the sidebar bottom. Preference is saved to localStorage.
+
+## Deployment
+
+### Vercel (Recommended)
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Set `NEXT_PUBLIC_API_URL` to your backend URL in Vercel environment variables.
+
+### Docker
+
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+CMD ["npm", "start"]
+```
+
+## License
+
+MIT © Wrolio
